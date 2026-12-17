@@ -33,3 +33,30 @@ test('reject invalid events and impossible IST dates',()=>{
   for (const patch of [{newArr:null},{reportedAt:'yesterday'},{type:'unknown'},{source:'live'},
     {newArr:'2026-02-30T11:10:00+05:30'}]) assert.throws(()=>validate({...delay,...patch}))
 })
+
+import { recommendation, recompute } from './recommend.mjs'
+const trip=mock('itinerary')
+const recovery={...delay,eventId:'recover',serviceId:'SIM-1215',newArr:null,
+  newDep:delay.newArr.replace('21:25','22:00'),reportedAt:delay.reportedAt.replace('20:10','20:20')}
+const close={...delay,eventId:'close',type:'facility',serviceId:null,newArr:null,
+  facilityId:'room',indoorOpen:false,reportedAt:delay.reportedAt.replace('20:10','20:15')}
+test('Agra recovers without overwriting the itinerary or duplicating history',async()=>{
+  const db=memory(), id=trip.itineraryId
+  const send=e=>ingest(db,'s',e,recompute(db,'s'))
+  const read=()=>db.get('Recommendations','s',id)
+  db.commit('s',0,[{name:'Itineraries',id,value:trip},
+    recommendation(trip,{services:new Map(),facilities:new Map()},null,null,'created','created')])
+  assert.equal(read().current.connection.marginMin,25)
+  await send(delay)
+  assert.equal(read().current.connection.marginMin,-10)
+  assert.equal(read().current.recommendation.optionId,'B')
+  await send({...delay,eventId:'repeat',reportedAt:delay.reportedAt.replace('20:10','20:11')})
+  assert.equal(read().changeId,delay.eventId)
+  await send(close)
+  assert.equal(read().previous.recommendation.optionId,'B')
+  assert.equal(read().current.recommendation.optionId,'A')
+  await send(recovery)
+  assert.equal(read().current.connection.marginMin,20)
+  assert.equal(read().current.recommendation,null)
+  assert.deepEqual(db.get('Itineraries','s',id).legs,mock('itinerary').legs)
+})
