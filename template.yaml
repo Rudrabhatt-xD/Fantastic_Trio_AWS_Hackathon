@@ -90,6 +90,18 @@ Resources:
         Health:
           Type: HttpApi
           Properties: {ApiId: !Ref Api, Path: /health, Method: GET}
+        Create:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Api, Path: '/itineraries', Method: POST}
+        Read:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Api, Path: '/itineraries/{id}', Method: GET}
+        Options:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Api, Path: '/itineraries/{id}/options', Method: GET}
+        Update:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Api, Path: '/updates', Method: POST}
 Outputs:
   Endpoint:
     Value: !Sub 'https://${Api}.execute-api.${AWS::Region}.${AWS::URLSuffix}'

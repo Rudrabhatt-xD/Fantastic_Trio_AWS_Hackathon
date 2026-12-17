@@ -60,3 +60,26 @@ test('Agra recovers without overwriting the itinerary or duplicating history',as
   assert.equal(read().current.recommendation,null)
   assert.deepEqual(db.get('Itineraries','s',id).legs,mock('itinerary').legs)
 })
+
+import { request } from './api.mjs'
+function client(db=memory()) {
+  return async (routeKey,body,token,status=200,queryStringParameters)=>{
+    const res=await request(db,{routeKey,body:JSON.stringify(body),pathParameters:{id:trip.itineraryId},
+      headers:token?{authorization:'Bearer '+token}:{},queryStringParameters})
+    assert.equal(res.statusCode,status,res.body)
+    return JSON.parse(res.body)
+  }
+}
+const post='POST /itineraries', update='POST /updates', get='GET /itineraries/{id}', read=get+'/options'
+test('contract replay, validation and isolated sessions',async()=>{
+  const call=client()
+  await call(post,{...trip,legs:[]},null,400)
+  const {replayToken:t}=await call(post,trip,null,201)
+  const {replayToken:other}=await call(post,trip,null,201)
+  await call(post,trip,t,409)
+  await call(update,delay,null,401)
+  await call(update,delay,t)
+  assert.deepEqual(await call(get,null,t),trip)
+  assert.equal((await call(read,null,t)).connection.marginMin,-10)
+  assert.equal((await call(read,null,other)).connection.marginMin,25)
+})
