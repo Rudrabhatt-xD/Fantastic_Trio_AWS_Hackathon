@@ -1,0 +1,10 @@
+{
+  "simulated": true,
+  "note": "Fictional corridor for the FogRescue prototype. Station codes are real abbreviations, but every service, platform, price and facility in data/ is simulated.",
+  "stations": [
+    { "code": "NDLS", "name": "New Delhi" },
+    { "code": "AGC", "name": "Agra Cantt" },
+    { "code": "JHS", "name": "Jhansi" },
+    { "code": "BPL", "name": "Bhopal" }
+  ]
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+.aws-sam/
+samconfig.toml
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log

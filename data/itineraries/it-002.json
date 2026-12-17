@@ -1,0 +1,34 @@
+{
+  "itineraryId": "it-002",
+  "legs": [
+    {
+      "serviceId": "SIM-1201",
+      "from": "NDLS",
+      "to": "AGC",
+      "dep": "2026-12-17T18:10:00+05:30",
+      "arr": "2026-12-17T20:50:00+05:30"
+    },
+    {
+      "serviceId": "SIM-1241",
+      "from": "AGC",
+      "to": "JHS",
+      "dep": "2026-12-17T21:50:00+05:30",
+      "arr": "2026-12-18T00:10:00+05:30"
+    },
+    {
+      "serviceId": "SIM-1301",
+      "from": "JHS",
+      "to": "BPL",
+      "dep": "2026-12-18T00:50:00+05:30",
+      "arr": "2026-12-18T06:10:00+05:30"
+    }
+  ],
+  "prefs": {
+    "transferMin": 15,
+    "extraTransferMin": 0,
+    "maxExtraFare": 600,
+    "arriveBy": "2026-12-18T07:00:00+05:30",
+    "waiting": "least_outdoor"
+  },
+  "companionToken": null
+}

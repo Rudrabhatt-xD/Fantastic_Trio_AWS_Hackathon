@@ -1,0 +1,78 @@
+{
+  "simulated": true,
+  "note": "All services, times, platforms and fares are simulated. Times are IST with the full date; arrivals after midnight fall on 18 Dec. 'fare' on a stop is the cumulative fare in INR from the service's first stop, so the fare for a segment is fare(to) - fare(from).",
+  "services": [
+    {
+      "id": "SIM-1201",
+      "name": "Delhi–Agra Fog Mail",
+      "label": "Inbound to Agra",
+      "stops": [
+        { "station": "NDLS", "dep": "2026-12-17T18:10:00+05:30", "platform": "1", "fare": 0 },
+        { "station": "AGC", "arr": "2026-12-17T20:50:00+05:30", "platform": "3", "fare": 420 }
+      ]
+    },
+    {
+      "id": "SIM-1215",
+      "name": "Agra–Bhopal Night Passenger",
+      "label": "Original onward train",
+      "stops": [
+        { "station": "AGC", "dep": "2026-12-17T21:30:00+05:30", "platform": "2", "fare": 0 },
+        { "station": "BPL", "arr": "2026-12-18T04:30:00+05:30", "platform": "1", "fare": 600 }
+      ]
+    },
+    {
+      "id": "SIM-1219",
+      "name": "Agra–Bhopal Express",
+      "label": "Express",
+      "stops": [
+        { "station": "AGC", "dep": "2026-12-17T22:00:00+05:30", "platform": "5", "fare": 0 },
+        { "station": "BPL", "arr": "2026-12-18T05:00:00+05:30", "platform": "2", "fare": 750 }
+      ]
+    },
+    {
+      "id": "SIM-1225",
+      "name": "Agra–Bhopal Link",
+      "label": "Earlier",
+      "stops": [
+        { "station": "AGC", "dep": "2026-12-17T22:10:00+05:30", "platform": "1", "fare": 0 },
+        { "station": "BPL", "arr": "2026-12-18T05:20:00+05:30", "platform": "3", "fare": 350 }
+      ]
+    },
+    {
+      "id": "SIM-1233",
+      "name": "Agra–Bhopal Superfast",
+      "label": "Indoor",
+      "stops": [
+        { "station": "AGC", "dep": "2026-12-17T22:40:00+05:30", "platform": "4", "fare": 0 },
+        { "station": "BPL", "arr": "2026-12-18T05:50:00+05:30", "platform": "1", "fare": 500 }
+      ]
+    },
+    {
+      "id": "SIM-1241",
+      "name": "Agra–Jhansi Shuttle",
+      "label": "Via Jhansi",
+      "stops": [
+        { "station": "AGC", "dep": "2026-12-17T21:50:00+05:30", "platform": "3", "fare": 0 },
+        { "station": "JHS", "arr": "2026-12-18T00:10:00+05:30", "platform": "2", "fare": 250 }
+      ]
+    },
+    {
+      "id": "SIM-1301",
+      "name": "Jhansi–Bhopal Mail",
+      "label": "Jhansi–Bhopal",
+      "stops": [
+        { "station": "JHS", "dep": "2026-12-18T00:50:00+05:30", "platform": "1", "fare": 0 },
+        { "station": "BPL", "arr": "2026-12-18T06:10:00+05:30", "platform": "4", "fare": 200 }
+      ]
+    },
+    {
+      "id": "SIM-1305",
+      "name": "Jhansi–Bhopal Late Passenger",
+      "label": "Later Jhansi–Bhopal",
+      "stops": [
+        { "station": "JHS", "dep": "2026-12-18T01:30:00+05:30", "platform": "2", "fare": 0 },
+        { "station": "BPL", "arr": "2026-12-18T06:40:00+05:30", "platform": "2", "fare": 220 }
+      ]
+    }
+  ]
+}

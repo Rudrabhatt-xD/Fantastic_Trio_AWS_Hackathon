@@ -1,0 +1,36 @@
+{
+  "simulated": true,
+  "note": "Indoor waiting places. access is 'confirmed', 'closed' or 'unknown'. opens/closes are daily IST times (HH:MM); a window may run past midnight. null hours mean the data is missing, which the engine treats as unknown. platformBufferMin is how long before departure the passenger must be back on the open platform; that time always counts as outdoors.",
+  "facilities": [
+    {
+      "id": "AGC-WR4",
+      "station": "AGC",
+      "platform": "4",
+      "name": "Heated waiting room, platform 4",
+      "opens": "21:00",
+      "closes": "23:30",
+      "access": "confirmed",
+      "platformBufferMin": 10
+    },
+    {
+      "id": "AGC-LNG5",
+      "station": "AGC",
+      "platform": "5",
+      "name": "AC lounge, platform 5",
+      "opens": "18:00",
+      "closes": "23:00",
+      "access": "confirmed",
+      "platformBufferMin": 5
+    },
+    {
+      "id": "JHS-WR1",
+      "station": "JHS",
+      "platform": "1",
+      "name": "Waiting room, platform 1",
+      "opens": null,
+      "closes": null,
+      "access": "unknown",
+      "platformBufferMin": 10
+    }
+  ]
+}

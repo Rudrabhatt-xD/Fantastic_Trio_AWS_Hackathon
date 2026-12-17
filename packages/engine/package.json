@@ -1,0 +1,21 @@
+{
+  "name": "@fogrescue/engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FogRescue routing engine: transfer margins, journey search and ranking. Pure functions, no AWS imports.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "demo": "tsx src/demo.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "~5.7.3",
+    "vitest": "^3.2.0"
+  }
+}
