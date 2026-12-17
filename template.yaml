@@ -15,6 +15,56 @@ Resources:
       DefaultRouteSettings:
         ThrottlingBurstLimit: 20
         ThrottlingRateLimit: 10
+  Itineraries:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: simulation, AttributeType: S}
+        - {AttributeName: id, AttributeType: S}
+      KeySchema:
+        - {AttributeName: simulation, KeyType: HASH}
+        - {AttributeName: id, KeyType: RANGE}
+  ServiceState:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: simulation, AttributeType: S}
+        - {AttributeName: id, AttributeType: S}
+      KeySchema:
+        - {AttributeName: simulation, KeyType: HASH}
+        - {AttributeName: id, KeyType: RANGE}
+  Recommendations:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: simulation, AttributeType: S}
+        - {AttributeName: id, AttributeType: S}
+      KeySchema:
+        - {AttributeName: simulation, KeyType: HASH}
+        - {AttributeName: id, KeyType: RANGE}
+  Facilities:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: simulation, AttributeType: S}
+        - {AttributeName: id, AttributeType: S}
+      KeySchema:
+        - {AttributeName: simulation, KeyType: HASH}
+        - {AttributeName: id, KeyType: RANGE}
+  Events:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: simulation, AttributeType: S}
+        - {AttributeName: id, AttributeType: S}
+      KeySchema:
+        - {AttributeName: simulation, KeyType: HASH}
+        - {AttributeName: id, KeyType: RANGE}
   Backend:
     Type: AWS::Serverless::Function
     Properties:
@@ -23,6 +73,19 @@ Resources:
       Handler: index.handler
       Timeout: 12
       MemorySize: 256
+      Environment:
+        Variables:
+          Itineraries: !Ref Itineraries
+          ServiceState: !Ref ServiceState
+          Recommendations: !Ref Recommendations
+          Facilities: !Ref Facilities
+          Events: !Ref Events
+      Policies:
+        - DynamoDBCrudPolicy: {TableName: !Ref Itineraries}
+        - DynamoDBCrudPolicy: {TableName: !Ref ServiceState}
+        - DynamoDBCrudPolicy: {TableName: !Ref Recommendations}
+        - DynamoDBCrudPolicy: {TableName: !Ref Facilities}
+        - DynamoDBCrudPolicy: {TableName: !Ref Events}
       Events:
         Health:
           Type: HttpApi
