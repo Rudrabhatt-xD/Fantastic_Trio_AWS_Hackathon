@@ -1,0 +1,37 @@
+{
+  "itineraryId": "it-001",
+  "updatedAt": "2026-12-17T20:10:00+05:30",
+  "stale": false,
+  "connection": {
+    "station": "AGC",
+    "arr": "2026-12-17T21:25:00+05:30",
+    "dep": "2026-12-17T21:30:00+05:30",
+    "transferMin": 15,
+    "marginMin": -10,
+    "status": "failed"
+  },
+  "keepOriginal": true,
+  "options": [
+    {
+      "id": "B",
+      "label": "Indoor",
+      "dep": "2026-12-17T22:40:00+05:30",
+      "arr": "2026-12-18T05:50:00+05:30",
+      "extraFare": 500,
+      "transfers": 1,
+      "waitMin": 60,
+      "outdoorMin": {
+        "min": 10,
+        "max": 10
+      },
+      "indoorConfirmed": true,
+      "seatConfirmed": false
+    }
+  ],
+  "recommendation": {
+    "optionId": "B",
+    "explanation": "Recommend B. It cuts outdoor waiting by 20 minutes compared with A, costs ₹150 more and arrives 30 minutes later. C exceeds the budget by ₹150."
+  },
+  "previous": null,
+  "noRoute": null
+}

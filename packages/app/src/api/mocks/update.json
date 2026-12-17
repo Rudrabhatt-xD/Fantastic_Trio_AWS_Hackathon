@@ -1,0 +1,12 @@
+{
+  "eventId": "evt-0007",
+  "type": "delay",
+  "serviceId": "SIM-1201",
+  "station": "AGC",
+  "newArr": "2026-12-17T21:25:00+05:30",
+  "newDep": null,
+  "facilityId": null,
+  "indoorOpen": null,
+  "reportedAt": "2026-12-17T20:10:00+05:30",
+  "source": "simulator"
+}
