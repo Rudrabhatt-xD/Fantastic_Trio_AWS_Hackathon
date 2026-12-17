@@ -1,1 +1,1 @@
-# Fantastic_Trio_AWS_Heckathon
+# Fantastic_Trio_AWS_Hackathon
